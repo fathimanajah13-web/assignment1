@@ -1,0 +1,258 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const initialPlaylist = [
+  "What Makes You Beautiful",
+  "Live While We're Young",
+  "Story of My Life",
+  "Best Song Ever",
+  "Little Things",
+
+];
+---
+
+<Layout title="Playlist">
+  <h1>🎵 Band Playlist</h1>
+  
+  <p class="intro">
+    Check out our curated playlist of the band's greatest hits! 
+    You can shuffle the songs or add your own favorites to the list.
+  </p>
+  
+  <div class="controls">
+    <button id="shuffleBtn" class="btn btn-primary">
+      🔀 Shuffle Playlist
+    </button>
+  </div>
+  
+  <div class="playlist-container">
+    <ul id="playlist" class="playlist">
+      {initialPlaylist.map((song, index) => (
+        <li class="song-item">
+          <span class="song-number">{index + 1}</span>
+          <span class="song-title">{song}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  
+  <div class="add-song-section">
+    <h2>Add Your Favorite Song</h2>
+    <p>Know a song that should be on this playlist? Add it below!</p>
+    
+    <form id="addSongForm">
+      <input 
+        type="text" 
+        id="songInput" 
+        placeholder="Enter song title..."
+        required
+      />
+      <button type="submit" class="btn btn-secondary">
+        ➕ Add Song
+      </button>
+    </form>
+  </div>
+</Layout>
+
+<style is:global>
+  /* Using is:global to make these styles work with JavaScript */
+  .intro {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+    color: #555;
+  }
+  
+  .controls {
+    margin-bottom: 30px;
+  }
+  
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .btn-primary {
+    background-color: #667eea;
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+  }
+  
+  .btn-secondary {
+    background-color: #2ecc71;
+    color: white;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #27ae60;
+  }
+  
+  .playlist-container {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+  }
+  
+  .playlist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .song-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s;
+  }
+  
+  .song-item:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .song-item:last-child {
+    border-bottom: none;
+  }
+  
+  .song-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
+  }
+  
+  .song-title {
+    font-size: 1.1em;
+    color: #2c3e50;
+  }
+  
+  .add-song-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .add-song-section h2 {
+    margin-top: 0;
+  }
+  
+  #addSongForm {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  #songInput {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+  }
+  
+  #songInput:focus {
+    outline: none;
+    border-color: #667eea;
+  }
+  
+  @media (max-width: 768px) {
+    #addSongForm {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  // Get all the songs currently in the playlist
+  function getSongs() {
+    const songItems = document.querySelectorAll('.song-title');
+    return Array.from(songItems).map(item => item.textContent || '');
+  }
+  
+  // Update the playlist display - FIXED VERSION
+  function updatePlaylist(songs: string[]) {
+    const playlistEl = document.getElementById('playlist');
+    if (!playlistEl) return;
+    
+    // Clear the playlist
+    playlistEl.innerHTML = '';
+    
+    // Create new song items properly
+    songs.forEach((song, index) => {
+      // Create the list item
+      const li = document.createElement('li');
+      li.className = 'song-item';
+      
+      // Create the number span
+      const numberSpan = document.createElement('span');
+      numberSpan.className = 'song-number';
+      numberSpan.textContent = (index + 1).toString();
+      
+      // Create the title span
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'song-title';
+      titleSpan.textContent = song;
+      
+      // Add both spans to the list item
+      li.appendChild(numberSpan);
+      li.appendChild(titleSpan);
+      
+      // Add the list item to the playlist
+      playlistEl.appendChild(li);
+    });
+  }
+  
+  // Shuffle function - randomly reorders the array
+  function shuffleArray(array: string[]) {
+    const newArray = [...array]; // Make a copy
+    for (let i = newArray.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+    }
+    return newArray;
+  }
+  
+  // Shuffle button click
+  const shuffleBtn = document.getElementById('shuffleBtn');
+  shuffleBtn?.addEventListener('click', () => {
+    const currentSongs = getSongs();
+    const shuffledSongs = shuffleArray(currentSongs);
+    updatePlaylist(shuffledSongs);
+  });
+  
+  // Add song form submission
+  const addSongForm = document.getElementById('addSongForm') as HTMLFormElement;
+  const songInput = document.getElementById('songInput') as HTMLInputElement;
+  
+  addSongForm?.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevent page reload
+    
+    const newSong = songInput.value.trim();
+    if (newSong) {
+      const currentSongs = getSongs();
+      currentSongs.push(newSong);
+      updatePlaylist(currentSongs);
+      songInput.value = ''; // Clear the input
+    }
+  });
+</script>

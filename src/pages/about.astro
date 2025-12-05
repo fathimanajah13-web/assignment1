@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About">
+  <h1>About One Direction </h1>
+  
+  <section class="band-info">
+    <div class="info-content">
+      <h2>The Story</h2>
+      <p>
+        One Direction formed in 2010 and quickly became one of the most 
+        influential boy bands. Their unique blend of pop music has 
+        captivated millions of fans worldwide.
+      </p>
+      <p>
+        Over the years, they've released numerous chart-topping albums and have 
+        won countless awards inlcuding seven BRIT Awards, six Billboard Music Awards and four MTV Video Music Awards. Their music has 
+        touched the hearts of generations and continues to inspire new artists today.
+      </p>
+    </div>
+    
+    <div class="band-image">
+      <img src="/images/band.jpg" alt="One Direction">
+    </div>
+  </section>
+  
+  <section class="members">
+    <h2>Band Members</h2>
+    <div class="members-grid">
+      
+      <div class="member-card">
+        <h3>🎤 Lead Vocals</h3>
+        <p><strong>Name:</strong>  Harry Styles </p>
+        <p>Charismatic frontman with a voice that captivates fans.</p>
+      </div>
+
+        <div class="member-card">
+        <h3>🎤 Vocals</h3>
+        <p><strong>Name:</strong> Zayn Malik </p>
+        <p>Delivers smooth vocals and impressive high notes.</p>
+      </div>
+      
+      <div class="member-card">
+        <h3>🎹 Keyboards</h3>
+        <p><strong>Name:</strong> Liam Payne </p>
+        <p>Adds harmony and rhythm, keeping the group in sync.</p>
+      </div>
+
+        <div class="member-card">
+        <h3>🎸 Guitar</h3>
+        <p><strong>Name:</strong> Niall Horan </p>
+        <p>Brings melodic riffs and bright energy to the group.</p>
+      </div>
+      
+      <div class="member-card">
+        <h3>🎸 Rhythm Guitar</h3>
+        <p><strong>Name:</strong> Louis Tomlinson </p>
+        <p>Supports the band with strong chords and backing vocals.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="achievements">
+    <h2>Achievements & Awards</h2>
+    <ul>
+    <li>💿 Over 50 million albums sold worldwide, including hits like <em>Up All Night</em> and <em>Take Me Home</em></li>
+    <li>🎵 6 #1 singles on the UK and US charts, including "What Makes You Beautiful" and "Story of My Life"</li>
+    <li>🎪 Sold-out world tours in over 30 countries, including the <em>Take Me Home Tour</em> and <em>Where We Are Tour</em></li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .band-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 30px 0;
+    align-items: center;
+  }
+  
+  .info-content p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+  }
+  
+  .band-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 168, 232, 0.3);
+    border: 3px solid #00a8e8;
+    display: block;
+  }
+  
+  .placeholder-image p {
+    font-size: 0.4em;
+    margin-top: 10px;
+  }
+  
+  .members {
+    margin: 50px 0;
+  }
+  
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .member-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .member-card h3 {
+    margin-bottom: 10px;
+    color: #667eea;
+  }
+  
+  .member-card p {
+    margin-bottom: 8px;
+  }
+  
+  .achievements {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 40px;
+  }
+  
+  .achievements ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  .achievements li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1em;
+  }
+  
+  .achievements li:last-child {
+    border-bottom: none;
+  }
+  
+  @media (max-width: 768px) {
+    .band-info {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

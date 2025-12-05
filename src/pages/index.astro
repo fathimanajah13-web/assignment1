@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home">
+  <section class="hero">
+    <h1>🎉 Welcome to the Ultimate One Direction Experience! 🎸</h1>
+    <p class="tagline">Celebrate the music, the memories, and the magic of One Direction</p>
+  </section>
+  
+  <section class="intro">
+    <h2>Latest Updates</h2>
+    <p>
+      Welcome to our fan site dedicated to One Direction! Here, you’ll find everything you need to know about the band. From their latest news and tour highlights to an amazing playlist of their greatest hits. Whether you’re a longtime Directioner or a new fan, this is your go-to destination for all things One Direction.
+    </p>
+    <p>
+      Don't forget to check out the <a href="/news">News & Tour section</a> for 
+      exclusive blog posts and updates!
+    </p>
+  </section>
+  
+  <section class="features">
+    <div class="feature-card">
+      <h3>📰 News & Tour</h3>
+      <p>Stay updated with the latest band news and tour dates</p>
+      <a href="/news" class="btn">Read More</a>
+    </div>
+    
+    <div class="feature-card">
+      <h3>🎵 Playlist</h3>
+      <p>Listen to curated playlists and add your favorite songs</p>
+      <a href="/playlist" class="btn">View Playlist</a>
+    </div>
+    
+    <div class="feature-card">
+      <h3>ℹ️ About</h3>
+      <p>Learn more about the band's history and members</p>
+      <a href="/about" class="btn">Learn More</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 40px;
+  }
+  
+  .hero h1 {
+    color: white;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  
+  .tagline {
+    font-size: 1.2em;
+    font-style: italic;
+  }
+  
+  .intro {
+    margin-bottom: 40px;
+  }
+  
+  .intro a {
+    color: #667eea;
+    font-weight: bold;
+  }
+  
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  .feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  
+  .feature-card h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+  }
+  
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+  
+  .btn:hover {
+    background-color: #764ba2;
+  }
+</style>

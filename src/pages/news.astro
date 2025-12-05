@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// Get all blog posts and sort by date (newest first)
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort((a, b) => 
+  b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<Layout title="News & Tour">
+  <h1>Latest News & Tour Updates 📰</h1>
+  
+  <p class="intro">
+    Stay up to date with the latest news, tour announcements, and exclusive updates 
+    from the band. Check back regularly for new posts!
+  </p>
+  
+  <div class="blog-posts">
+    {sortedPosts.map(post => (
+      <article class="post-card">
+        <div class="post-image">
+          {post.data.image ? (
+            <img src={post.data.image} alt={post.data.title} />
+          ) : (
+            <div class="placeholder">📰</div>
+          )}
+        </div>
+        <div class="post-content">
+          <h2>{post.data.title}</h2>
+          <p class="date">
+            {post.data.date.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}
+          </p>
+          <p class="description">{post.data.description}</p>
+          <a href={`/news/${post.slug}`} class="read-more">
+            Read Full Post →
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .intro {
+    margin-bottom: 40px;
+    font-size: 1.1em;
+    color: #555;
+  }
+  
+  .blog-posts {
+    display: grid;
+    gap: 30px;
+  }
+  
+  .post-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  }
+  
+  .post-image {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 4em;
+    color: white;
+  }
+  
+  .post-content {
+    padding: 30px;
+  }
+  
+  .post-content h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+  
+  .date {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+  }
+  
+  .description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .read-more {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: color 0.3s;
+  }
+  
+  .read-more:hover {
+    color: #764ba2;
+  }
+  
+  @media (max-width: 768px) {
+    .post-card {
+      grid-template-columns: 1fr;
+    }
+    
+    .post-image {
+      height: 200px;
+    }
+  }
+</style>
